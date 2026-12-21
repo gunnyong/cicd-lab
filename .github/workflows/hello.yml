@@ -1,0 +1,21 @@
+name: Hello Workflow
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  greet:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7.0.1
+      - name: List files
+        run: |
+          echo "Hello from GitHub Actions!"
+          ls -la
